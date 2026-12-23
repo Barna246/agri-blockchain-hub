@@ -1,0 +1,35 @@
+[
+  {
+    "title": "develoPPP Ventures",
+    "type": "Funding",
+    "region": "Nigeria / Africa",
+    "amount": "Up to €100,000 matching funding",
+    "deadline": "2026-12-31",
+    "eligibility": "Revenue-generating registered startups in participating countries; co-financing required.",
+    "url": "https://www.developpp.de/en/application/ventures/",
+    "source": "develoPPP",
+    "review": "2026-12-23"
+  },
+  {
+    "title": "Bayer Foundation Women Entrepreneurs Award 2027",
+    "type": "Accelerator",
+    "region": "International / Africa",
+    "amount": "See organizer",
+    "deadline": "2027-01-25",
+    "eligibility": "Women founders of revenue-generating food security or health ventures; confirm official rules.",
+    "url": "https://www.bayer-foundation.com/",
+    "source": "African Food Changemakers",
+    "review": "2026-12-23"
+  },
+  {
+    "title": "Fund for Innovation in Development",
+    "type": "Grant",
+    "region": "International / Africa",
+    "amount": "Varies by funding stage",
+    "deadline": null,
+    "eligibility": "Legally constituted organizations testing or scaling poverty-reducing innovations, including agriculture.",
+    "url": "https://fundinnovation.wiin.io/en/applications/application",
+    "source": "FID",
+    "review": "2026-12-23"
+  }
+]
