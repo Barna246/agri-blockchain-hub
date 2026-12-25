@@ -1,4 +1,4 @@
-# Field Ledger public beta
+# AgriSpective public beta
 
 Buildless smart agriculture research and learning hub on Vercel. Node 24.x is pinned. Vercel installs the lockfile dependencies; no frontend build command is required.
 
