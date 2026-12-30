@@ -1,4 +1,4 @@
-# Field Ledger public beta
+# AgriSpective public beta
 
 Buildless smart agriculture research and learning hub on Vercel. Node 24.x is pinned. Vercel installs the lockfile dependencies; no frontend build command is required.
 
@@ -10,7 +10,11 @@ Use Node 24.15 or newer in the 24.x line:
     npm test
     npm run check:accessibility
 
-The 33 tests simulate feed failures, malformed data, unsafe links, concurrency, blocked storage and slow content loading. They do not send load-test traffic to publishers. DOM accessibility checks exclude contrast and do not replace real screen-reader/device testing.
+The tests cover feed failures, malformed data, unsafe links, concurrency, blocked storage, slow loading, keyboard focus and opportunity filters, refresh and expiry. They do not send load-test traffic to publishers. DOM accessibility checks exclude contrast and do not replace real screen-reader/device testing.
+
+## Review opportunities
+
+Update opportunities.json after checking the organizer. Use a direct HTTPS programme link, an ISO review date and an inclusive YYYY-MM-DD deadline (UTC date), or null for a confirmed rolling call. Closing times depend on the publisher. Separate region tags with ' / ' and include Nigeria only when eligible. Refresh reloads the curated file. It does not check an organizer or advance the review date.
 
 ## Add research
 
