@@ -1,1 +1,58 @@
-const fs=require('fs'),{JSDOM}=require('jsdom'),axe=require('axe-core'),root=require('path').resolve(__dirname,'..')+'/';(async()=>{let report=[];for(const file of ['index.html','watch.html','editor.html']){const dom=new JSDOM(fs.readFileSync(root+file,'utf8').replace(/<script[\s\S]*?<\/script>/g,''),{url:'https://field.test/'+file,runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;w.fetch=async u=>({ok:true,json:async()=>u==='content.json'?JSON.parse(fs.readFileSync(root+'content.json')):u==='sources.json'?JSON.parse(fs.readFileSync(root+'sources.json')):u==='reviewed-updates.json'?JSON.parse(fs.readFileSync(root+'reviewed-updates.json')):{}});w.AbortController=global.AbortController;w.AbortSignal=global.AbortSignal;w.CSS={escape:x=>x};w.setInterval=()=>0;w.eval(fs.readFileSync(root+'client-data.js','utf8'));w.eval(fs.readFileSync(root+'data.js','utf8'));w.eval(fs.readFileSync(root+(file==='index.html'?'hub.js':file==='watch.html'?'watch.js':'editor.js'),'utf8'));if(file==='index.html')w.eval(fs.readFileSync(root+'updates.js','utf8'));await new Promise(r=>setTimeout(r,50));w.eval(axe.source);const result=await w.axe.run(w.document,{rules:{'color-contrast':{enabled:false}},runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});report.push({page:file,violations:result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>n.target)})),passedRules:result.passes.length,incomplete:result.incomplete.map(v=>v.id)});dom.window.close();}if(report.some(p=>p.violations.length))process.exitCode=1;console.log(JSON.stringify(report,null,2));})();
+const fs = require('node:fs');
+const { JSDOM } = require('jsdom');
+const axe = require('axe-core');
+const root = require('node:path').resolve(__dirname, '..') + '/';
+const read = file => fs.readFileSync(root + file, 'utf8');
+
+async function scan(file) {
+  const dom = new JSDOM(read(file), {
+    url: 'https://field.test/' + file, runScripts: 'outside-only', pretendToBeVisual: true
+  });
+  try {
+    const w = dom.window;
+    const local = ['content.json', 'sources.json', 'reviewed-updates.json', 'opportunities.json'];
+    w.fetch = async u => {
+      const data = local.includes(u) ? JSON.parse(read(u)) : {};
+      // Keep the scan populated when all current calls have expired.
+      if (u === 'opportunities.json') data.push({
+        title: 'Test opportunity', type: 'Grant', region: 'Africa', amount: 'Funding',
+        eligibility: 'Test', deadline: null, url: 'https://example.org/', source: 'Test', review: '2026-12-30'
+      });
+      return {ok: true, json: async () => data};
+    };
+    w.AbortController = global.AbortController;
+    w.AbortSignal = global.AbortSignal;
+    w.CSS = {escape: x => x};
+    w.setInterval = () => 0;
+    // Exercise each page's own scripts, including both copies of the opportunity board.
+    for (const script of w.document.querySelectorAll('script[src]')) {
+      w.eval(read(script.getAttribute('src')));
+    }
+    await new Promise(resolve => setImmediate(resolve));
+    if (w.document.getElementById('oppCards') && !w.document.querySelector('#oppCards article')) {
+      throw Error(file + ' did not render any opportunity cards for the scan');
+    }
+    w.eval(axe.source);
+    const result = await w.axe.run(w.document, {
+      rules: {'color-contrast': {enabled: false}},
+      runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}
+    });
+    return {
+      page: file,
+      violations: result.violations.map(v => ({
+        id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.map(n => n.target)
+      })),
+      passedRules: result.passes.length,
+      incomplete: result.incomplete.map(v => v.id)
+    };
+  } finally { dom.window.close(); }
+}
+
+(async () => {
+  const report = [];
+  for (const file of ['index.html','opportunities.html','watch.html','editor.html']) {
+    report.push(await scan(file));
+  }
+  if (report.some(p => p.violations.length)) process.exitCode = 1;
+  console.log(JSON.stringify(report, null, 2));
+})();

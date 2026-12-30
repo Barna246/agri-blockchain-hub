@@ -3,33 +3,33 @@
     "title": "develoPPP Ventures",
     "type": "Funding",
     "region": "Nigeria / Africa",
-    "amount": "Up to €100,000 matching funding",
+    "amount": "€100,000 in matching funding",
     "deadline": "2026-12-31",
-    "eligibility": "Revenue-generating registered startups in participating countries; co-financing required.",
+    "eligibility": "Startups with initial revenue, annual accounts and matching investment. Register in a participating country before investment. Nigerian applicants use the OAP portal.",
     "url": "https://www.developpp.de/en/application/ventures/",
     "source": "develoPPP",
-    "review": "2026-12-23"
+    "review": "2026-12-30"
   },
   {
     "title": "Bayer Foundation Women Entrepreneurs Award 2027",
     "type": "Accelerator",
-    "region": "International / Africa",
-    "amount": "See organizer",
+    "region": "Nigeria / Africa / International",
+    "amount": "€25,000 prize and six months of support",
     "deadline": "2027-01-25",
-    "eligibility": "Women founders of revenue-generating food security or health ventures; confirm official rules.",
-    "url": "https://www.bayer-foundation.com/",
-    "source": "African Food Changemakers",
-    "review": "2026-12-23"
+    "eligibility": "Women founders, co-founders or senior decision-makers in health or food security. Incorporated by 1 Dec 2025. Check the programme’s revenue and legal requirements.",
+    "url": "https://bayerfoundation-wea.com/",
+    "source": "Bayer Foundation",
+    "review": "2026-12-30"
   },
   {
     "title": "Fund for Innovation in Development",
     "type": "Grant",
-    "region": "International / Africa",
-    "amount": "Varies by funding stage",
+    "region": "Nigeria / Africa / International",
+    "amount": "Funding varies by project stage",
     "deadline": null,
-    "eligibility": "Legally constituted organizations testing or scaling poverty-reducing innovations, including agriculture.",
+    "eligibility": "Organisations and collectives tackling poverty in eligible countries. Individuals and international organisations cannot apply. Preparation grants for pilots and impact evaluations reopen in 2027.",
     "url": "https://fundinnovation.wiin.io/en/applications/application",
     "source": "FID",
-    "review": "2026-12-23"
+    "review": "2026-12-30"
   }
 ]

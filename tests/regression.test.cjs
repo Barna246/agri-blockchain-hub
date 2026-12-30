@@ -25,3 +25,15 @@ test('Combined publisher/topic/date filters and reset recover from no results',a
 test('Fresh cache is rendered before a stalled API request finishes',async()=>{const d=setup('index.html',{storage:{'field-ledger-updates-v1':JSON.stringify({sources:sourceData,items:reviewed})},fetcher:()=>new Promise(()=>{})});await script(d,'updates.js');assert.equal(d.window.document.querySelectorAll('.update-card').length,8);d.window.close();});
 test('Watch page escapes markup and rejects executable video URLs',async()=>{const d=setup('watch.html');d.window.LEDGER_DATA.entries=[{id:'x',category:'scripts',status:'Published',title:'<img src=x onerror=alert(1)>',videoUrl:'javascript:alert(1)',episodeNumber:1}];await script(d,'watch.js');assert.equal(d.window.document.querySelectorAll('#watchGrid img').length,0);assert.equal(d.window.document.querySelectorAll('a[href^="javascript:"]').length,0);d.window.close();});
 test('No unhandled script errors across fault scenarios',()=>assert.deepEqual(unhandled,[]));
+
+test('Category selection retains keyboard focus after rendering', async t => {
+  const d = setup();
+  t.after(() => d.window.close());
+  await script(d, 'hub.js');
+  const doc = d.window.document;
+  const button = doc.querySelector('[data-category="scripts"]');
+  button.focus();
+  button.click();
+  assert.equal(doc.activeElement.dataset.category, 'scripts');
+  assert.equal(doc.activeElement.getAttribute('aria-pressed'), 'true');
+});
